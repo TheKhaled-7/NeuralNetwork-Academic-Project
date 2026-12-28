@@ -1,0 +1,284 @@
+{
+  "split_sizes": {
+    "train": 1078,
+    "validation": 359,
+    "test": 360
+  },
+  "gradient_check": {
+    "relu_softmax_cross_entropy_l2": 3.852169556142677e-08,
+    "tanh_linear_mse_l1": 1.1756139913321268e-09,
+    "sigmoid_softmax_cross_entropy_none": 2.834960307747045e-09
+  },
+  "section2_learning_rates": {
+    "0.001": {
+      "final_training_cost": 2.3170908949692413,
+      "final_validation_cost": 2.3004654667565028,
+      "training_error_percent": 89.6103896103896,
+      "validation_error_percent": 88.3008356545961
+    },
+    "0.01": {
+      "final_training_cost": 1.835920588094924,
+      "final_validation_cost": 1.826701198072444,
+      "training_error_percent": 51.02040816326531,
+      "validation_error_percent": 48.18941504178273
+    },
+    "0.1": {
+      "final_training_cost": 0.1506681659712053,
+      "final_validation_cost": 0.2012841462115158,
+      "training_error_percent": 3.339517625231911,
+      "validation_error_percent": 4.735376044568245
+    },
+    "0.5": {
+      "final_training_cost": 0.02326771347560237,
+      "final_validation_cost": 0.08028914470276406,
+      "training_error_percent": 0.463821892393321,
+      "validation_error_percent": 2.2284122562674096
+    }
+  },
+  "section3_regularization": {
+    "unregularized": {
+      "final_training_error_percent": 0.0,
+      "final_validation_error_percent": 14.484679665738161,
+      "best_validation_error_percent": 7.7994428969359335,
+      "final_validation_cost": 0.4634464855948497,
+      "sum_of_squared_weights": 689.0083049210642
+    },
+    "l2_strength_0.1": {
+      "final_training_error_percent": 0.0,
+      "final_validation_error_percent": 13.649025069637883,
+      "best_validation_error_percent": 7.7994428969359335,
+      "final_validation_cost": 0.4201614288167961,
+      "sum_of_squared_weights": 568.9864000862596
+    },
+    "l2_strength_1.0": {
+      "final_training_error_percent": 0.5,
+      "final_validation_error_percent": 11.420612813370473,
+      "best_validation_error_percent": 6.963788300835655,
+      "final_validation_cost": 0.35517839381771793,
+      "sum_of_squared_weights": 175.9675431528968
+    },
+    "l1_strength_0.1": {
+      "final_training_error_percent": 0.5,
+      "final_validation_error_percent": 11.699164345403899,
+      "best_validation_error_percent": 7.520891364902507,
+      "final_validation_cost": 0.38469702835476394,
+      "sum_of_squared_weights": 302.9606572355238
+    },
+    "dropout_0.5": {
+      "final_training_error_percent": 0.0,
+      "final_validation_error_percent": 9.47075208913649,
+      "best_validation_error_percent": 6.128133704735376,
+      "final_validation_cost": 0.310180050868231,
+      "sum_of_squared_weights": 725.6317474102278
+    }
+  },
+  "section4": {
+    "early_stopping": {
+      "best_epoch": 22,
+      "epochs_run": 42,
+      "stopped_early": true,
+      "patience": 20,
+      "best_validation_loss": 0.09434778988361359
+    },
+    "test_accuracy_percent": 97.5,
+    "training_accuracy_percent": 100.0,
+    "validation_accuracy_percent": 96.93593314763231,
+    "confusion_matrix": [
+      [
+        35,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        37,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        36,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        35,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        36,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        37,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        36,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        34,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        31,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        34
+      ]
+    ],
+    "epochs_run": 42
+  },
+  "checks": [
+    {
+      "check": "dataset loaded",
+      "passed": true,
+      "detail": "1797 examples, 64 pixels, 10 classes, values 0..16"
+    },
+    {
+      "check": "split is 60/20/20 and keeps the class balance",
+      "passed": true,
+      "detail": "train 1078, validation 359, test 360"
+    },
+    {
+      "check": "forward pass matches a hand calculation, and softmax sums to 1",
+      "passed": true,
+      "detail": "largest difference 0.00e+00, output sums to 1.000000000000"
+    },
+    {
+      "check": "gradient check: relu + softmax + cross_entropy + l2 penalty",
+      "passed": true,
+      "detail": "115 parameters, largest relative error 3.85e-08"
+    },
+    {
+      "check": "gradient check: tanh + linear + mean_squared_error + l1 penalty",
+      "passed": true,
+      "detail": "61 parameters, largest relative error 1.18e-09"
+    },
+    {
+      "check": "gradient check: sigmoid + softmax + cross_entropy + none penalty",
+      "passed": true,
+      "detail": "142 parameters, largest relative error 2.83e-09"
+    },
+    {
+      "check": "three or more learning rates compared",
+      "passed": true,
+      "detail": "lr 0.001: cost 2.317, validation error 88.3%; lr 0.01: cost 1.836, validation error 48.2%; lr 0.1: cost 0.151, validation error 4.7%; lr 0.5: cost 0.023, validation error 2.2%"
+    },
+    {
+      "check": "small training set with wrong labels, built for the overfitting case",
+      "passed": true,
+      "detail": "200 examples, 20 given a wrong label; the validation set is untouched"
+    },
+    {
+      "check": "overfitting case: training error falls while validation error rises",
+      "passed": true,
+      "detail": "training error 90.5% -> 0.0%, validation error 90.3% -> best 7.8% -> 14.5%"
+    },
+    {
+      "check": "regularization improves the final validation error",
+      "passed": true,
+      "detail": "unregularized: train 0.0%, validation 14.5%; l2_strength_0.1: train 0.0%, validation 13.6%; l2_strength_1.0: train 0.5%, validation 11.4%; l1_strength_0.1: train 0.5%, validation 11.7%; dropout_0.5: train 0.0%, validation 9.5%"
+    },
+    {
+      "check": "early stopping used the validation set",
+      "passed": true,
+      "detail": "best epoch 22, ran 42 epochs, stopped early"
+    },
+    {
+      "check": "test accuracy and confusion matrix",
+      "passed": true,
+      "detail": "test accuracy 97.50% on 360 examples, 351 correct"
+    },
+    {
+      "check": "saved model reloads and predicts identically",
+      "passed": true,
+      "detail": "identical predictions on all 360 test examples, pixel scale 16.0"
+    },
+    {
+      "check": "prediction uses the same preprocessing as training",
+      "passed": true,
+      "detail": "predict_probabilities(raw pixels) matches model(raw / 16) computed by hand"
+    }
+  ],
+  "all_checks_passed": true,
+  "seconds_to_run_everything": 6.69
+}
